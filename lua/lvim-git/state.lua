@@ -66,6 +66,15 @@ M.workspace = {}
 ---@type table<string, table>
 M.sync = {}
 
+--- Drop the remembered "no repository here" answers (`root_of[dir] = false`): one may have been created since. Found roots stay.
+function M.forget_missing()
+    for dir, root in pairs(M.root_of) do
+        if root == false then
+            M.root_of[dir] = nil
+        end
+    end
+end
+
 --- Reset ALL runtime state (used by tests and a hard `:LvimGit sync` full refresh).
 function M.reset()
     M.repos = {}

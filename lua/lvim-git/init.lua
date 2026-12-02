@@ -234,14 +234,19 @@ function M.setup(opts)
         return
     end
     registered = true
+    -- A repository can appear under a directory already looked at: `git init` / a clone in a shell or a terminal, outside the editor.
+    vim.api.nvim_create_autocmd({ "DirChanged", "FocusGained", "ShellCmdPost", "TermLeave", "BufWritePost" }, {
+        group = vim.api.nvim_create_augroup("LvimGitDetect", { clear = true }),
+        callback = function()
+            require("lvim-git.state").forget_missing()
+        end,
+    })
     require("lvim-utils.highlight").bind(highlights.build)
     require("lvim-git.commands").setup()
 
-    -- Register the `git/` parent with the wallet (if installed), so `:LvimKeyring` renders git HTTPS
-    -- credentials under a git icon + accent. pcall-guarded: lvim-git never hard-depends on lvim-keyring.
-    pcall(function()
-        require("lvim-keyring").register_namespace("git", { icon = "", accent = "orange" })
-    end)
+    -- Register the `git/` parent with the wallet, so `:LvimKeyring` renders git HTTPS credentials under a
+    -- git icon + accent.
+    require("lvim-keyring").register_namespace("git", { icon = "", accent = "orange" })
     -- Enabled components self-wire (autocmds/keymaps/cursor registration) on setup; a disabled one is
     -- never touched. Signs auto-attach; the rest bootstrap lazily on their opener/subcommand.
     -- (Component wiring is added phase-by-phase as each component lands.)

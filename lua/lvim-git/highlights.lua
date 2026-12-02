@@ -126,10 +126,7 @@ end
 ---@param group string
 ---@return string text, string? img_hl
 function M.ui_icon(glyph, group)
-    local ok, iconlib = pcall(require, "lvim-utils.icons")
-    if not (ok and iconlib.ui_text) then
-        return glyph, nil
-    end
+    local iconlib = require("lvim-utils.icons")
     local t, h, img = iconlib.ui_text(glyph, group)
     if not img then
         return t, nil
