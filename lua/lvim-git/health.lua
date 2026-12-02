@@ -94,10 +94,15 @@ function M.check()
     else
         health.error("lvim-ui / lvim-utils not found — the panels cannot render")
     end
-    if pcall(require, "lvim-utils.icons") then
-        health.ok("lvim-utils.icons found (file devicons in rows)")
+    local ok_keyring = pcall(require, "lvim-keyring")
+    if ok_keyring then
+        health.ok("lvim-keyring found")
     else
-        health.info("lvim-utils.icons unavailable — rows show no file icons")
+        health.error("lvim-keyring not found — it is required (install lvim-tech/lvim-keyring)")
+    end
+    -- Everything below runs modules that require the dependencies.
+    if not (ok_ui and ok_utils) then
+        return
     end
 
     -- Current-buffer repo detection + colocation.

@@ -80,8 +80,9 @@ component loads **nothing** — no `require`, no autocmd, no keymap, no namespac
 
 Requires Neovim >= 0.12 and the lvim-tech runtime deps
 [lvim-utils](https://github.com/lvim-tech/lvim-utils),
-[lvim-ui](https://github.com/lvim-tech/lvim-ui), and
-[lvim-icons](https://github.com/lvim-tech/lvim-icons). `git` is required; `jj`
+[lvim-ui](https://github.com/lvim-tech/lvim-ui) and
+[lvim-keyring](https://github.com/lvim-tech/lvim-keyring). [lvim-icons](https://github.com/lvim-tech/lvim-icons)
+is optional (file icons in rows). `git` is required; `jj`
 (Jujutsu) is optional — the jj lens and colocated sync light up only when it is present.
 
 ### lvim-installer (recommended)
@@ -98,11 +99,14 @@ plugin manager is needed.
 
 ### Native (vim.pack)
 
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) installs and loads the required plugins by itself (from
+`pack.lua`); other plugin managers do not, so list them as below.
+
 ```lua
 vim.pack.add({
     { src = "https://github.com/lvim-tech/lvim-utils" },
     { src = "https://github.com/lvim-tech/lvim-ui" },
-    { src = "https://github.com/lvim-tech/lvim-icons" },
+    { src = "https://github.com/lvim-tech/lvim-keyring" },
     { src = "https://github.com/lvim-tech/lvim-git" },
 })
 require("lvim-git").setup({})

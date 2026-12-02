@@ -62,7 +62,8 @@ Feature summary~
 2. INSTALLATION                                      *lvim-git-installation*
 
 Requires Neovim >= 0.12, `git`, and the lvim-tech runtime deps lvim-utils,
-lvim-ui and lvim-icons. `jj` (Jujutsu) is optional — the jj lens and colocated
+lvim-ui and lvim-keyring. lvim-icons is optional (file icons in rows). `jj`
+(Jujutsu) is optional — the jj lens and colocated
 sync light up only when it is present.
 
 lvim-installer (recommended): open the Plugins tab and install / update / pin
@@ -70,11 +71,14 @@ it — it installs plugins through Neovim's built-in `vim.pack`, so no external
 plugin manager is needed: >vim
     :LvimInstaller plugins
 <
+lvim-pack installs and loads the required plugins by itself (from pack.lua);
+other plugin managers do not, so list them yourself.
+
 Native (vim.pack): >lua
     vim.pack.add({
         { src = "https://github.com/lvim-tech/lvim-utils" },
         { src = "https://github.com/lvim-tech/lvim-ui" },
-        { src = "https://github.com/lvim-tech/lvim-icons" },
+        { src = "https://github.com/lvim-tech/lvim-keyring" },
         { src = "https://github.com/lvim-tech/lvim-git" },
     })
     require("lvim-git").setup({})
