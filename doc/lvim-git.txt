@@ -87,7 +87,7 @@ Native (vim.pack): >lua
 3. COMMANDS                              *lvim-git-commands* *:LvimGit*
 
 Everything is one command:
-    :LvimGit <subcommand> [area|float|bottom|tab] [git|jj] [args]
+    :LvimGit <subcommand> `[area|float|bottom|tab]` [git|jj] [args]
 
 The LAYOUT token (area / float / bottom / tab) is recognised anywhere in the
 args and is sticky for the session; a one-off LENS token (git / jj) forces the
@@ -108,13 +108,13 @@ opens `status`.
   :LvimGit submodule              The submodule panel.
   :LvimGit worktree               The worktree (jj workspace) panel.
   :LvimGit bisect                 The bisect panel / transient.
-  :LvimGit subtree|patch|sparse|wip
+  :LvimGit `subtree|patch|sparse|wip`
                                   Their panels / transients.
   :LvimGit dispatch               The `?` top-level transient menu.
-  :LvimGit commit|push|pull|fetch|rebase|merge|cherry-pick|revert|reset|tag
+  :LvimGit `commit|push|pull|fetch|rebase|merge|cherry-pick|revert|reset|tag`
                                   The git verb transients.
   :LvimGit jj                     The jj verb menu.
-  :LvimGit describe|new|squash|abandon|edit|bookmark|workspace|undo
+  :LvimGit `describe|new|squash|abandon|edit|bookmark|workspace|undo`
                                   Direct jj verbs.
   :LvimGit sync [import|export]   Force a colocated git <-> jj reconcile.
   :LvimGit run <args>             Raw passthrough (streamed output panel).
