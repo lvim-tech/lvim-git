@@ -61,7 +61,7 @@ Feature summary~
 ==============================================================================
 2. INSTALLATION                                      *lvim-git-installation*
 
-Requires Neovim >= 0.12, `git`, and the lvim-tech runtime deps lvim-utils,
+Requires Neovim >= 0.13, `git`, and the lvim-tech runtime deps lvim-utils,
 lvim-ui and lvim-keyring. lvim-icons is optional (file icons in rows). `jj`
 (Jujutsu) is optional — the jj lens and colocated
 sync light up only when it is present.
